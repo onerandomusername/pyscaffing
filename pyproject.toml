@@ -1,0 +1,53 @@
+[project]
+name = "scaffold"
+version = "0.0.0a0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "arielle", email = "me@arielle.codes" }
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[build-system]
+requires = ["flit_core>=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[dependency-groups]
+dev = [
+    "nox>=2025.5.1",
+    "prek>=0.2.5",
+    "pytest>=8.4.2",
+    "ruff>=0.14.0",
+]
+nox = [
+    "nox>=2025.5.1",
+]
+test = [
+    "pytest>=8.4.2",
+]
+tools = [
+    "prek>=0.2.5",
+    "ruff>=0.14.0",
+]
+typing = [
+    "pyright>=1.1.406",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["ALL"]
+unfixable = ["ERA"]
+
+[tool.ruff.lint.per-file-ignores]
+"noxfile.py" = ["C901", "PLR0912"]
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+lines-after-imports = 2
+
+[tool.pyright]
+typeCheckingMode = "strict"
